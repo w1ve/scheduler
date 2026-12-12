@@ -5,3 +5,6 @@ dist/
 .dev.vars
 desktop/target/
 *.log
+
+# Source artwork; the site serves client/public/img/hero.jpg
+/hero.png

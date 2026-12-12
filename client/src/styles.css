@@ -1705,13 +1705,15 @@ a {
 }
 
 .hero-art {
+  display: block;
   width: 100%;
   max-width: 1100px;
+  height: auto;
   margin: 0 auto 2rem;
-  aspect-ratio: 16 / 6;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: var(--rr-radius);
-  background-size: cover;
-  background-position: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 .hero-text {

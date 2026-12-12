@@ -26,11 +26,16 @@ export default function Landing() {
     <div className="site">
       <SiteHeader />
       <main>
-        {/* Hero graphic: drop the artwork into the box below (CSS class hero-art,
-            16:6 aspect ratio). Put it in as a background-image on .hero-art in
-            styles.css or place an <img> inside this div. */}
         <section className="hero">
-          <div className="hero-art" aria-hidden="true"></div>
+          {/* Hero artwork: 1344x756 (16:9). Replace client/public/img/hero.jpg to change it. */}
+          <img
+            className="hero-art"
+            src="/img/hero.jpg"
+            width="1344"
+            height="756"
+            alt={t('landing.hero_alt')}
+            fetchpriority="high"
+          />
           <div className="hero-text">
             <h1>{t('landing.headline')}</h1>
             <p className="hero-intro">{t('landing.intro')}</p>

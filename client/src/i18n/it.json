@@ -372,5 +372,6 @@
   "status.updated_by": "Aggiornato il {date}, {time} UTC da {who}",
   "error.mail_not_configured": "Le nuove iscrizioni sono sospese mentre viene configurata l'email. Riprovi più tardi.",
   "start.done_title_nomail": "Il suo calendario è stato creato",
-  "start.language_hint": "Le pagine del suo calendario e tutte le sue email usano questa lingua. Gli amministratori possono cambiarla in seguito nei dettagli del club."
+  "start.language_hint": "Le pagine del suo calendario e tutte le sue email usano questa lingua. Gli amministratori possono cambiarla in seguito nei dettagli del club.",
+  "landing.hero_alt": "Una stazione radio di club remota con antenne nella neve, collegata a quattro operatori che la usano da casa"
 }

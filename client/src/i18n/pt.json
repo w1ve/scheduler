@@ -372,5 +372,6 @@
   "status.set_to": "Status de {radio} definido como \"{status}\".",
   "status.unset": "Status não definido",
   "status.updated": "Atualizado em {date}, {time} UTC",
-  "status.updated_by": "Atualizado em {date}, {time} UTC por {who}"
+  "status.updated_by": "Atualizado em {date}, {time} UTC por {who}",
+  "landing.hero_alt": "Uma estação remota de radioclube com antenas na neve, ligada a quatro operadores que a usam de casa"
 }

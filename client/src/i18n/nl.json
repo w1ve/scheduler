@@ -372,5 +372,6 @@
   "status.updated_by": "Bijgewerkt {date}, {time} UTC door {who}",
   "error.mail_not_configured": "Nieuwe aanmeldingen zijn gepauzeerd terwijl e-mail wordt ingesteld. Probeer het binnenkort opnieuw.",
   "start.done_title_nomail": "Je planner is aangemaakt",
-  "start.language_hint": "De pagina’s van je planner en alle e-mails gebruiken deze taal. Beheerders kunnen dit later wijzigen bij de clubgegevens."
+  "start.language_hint": "De pagina’s van je planner en alle e-mails gebruiken deze taal. Beheerders kunnen dit later wijzigen bij de clubgegevens.",
+  "landing.hero_alt": "Een clubstation op afstand met antennes in de sneeuw, verbonden met vier operators die het vanuit huis gebruiken"
 }
