@@ -36,8 +36,8 @@ new_sqlite_classes = ["ClubHub"]
 [vars]
 SITE_URL = "https://scheduler.remote.radio"
 MAIL_ENABLED = "true"
-MAIL_FROM = "Remote Radio Scheduler <noreply@scheduler.remote.radio>"
-MAILGUN_DOMAIN = "scheduler.remote.radio"
+MAIL_FROM = "Remote Radio Scheduler <noreply@mg.remote.radio>"
+MAILGUN_DOMAIN = "mg.remote.radio"
 MAILGUN_REGION = "US"
 NOTIFY_DELAY_MS = "120000"
 FEED_WAIT_MS = "25000"
