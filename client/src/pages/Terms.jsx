@@ -30,9 +30,19 @@ export default function Terms() {
 
       <h2>Changes and discontinuation</h2>
       <p>
-        We may change the service or these terms, or suspend or discontinue the service, or any
-        scheduler on it, at any time, with or without notice. Please keep your own copy of anything
-        important.
+        We may change the service or these terms, or suspend or discontinue the service, at any time,
+        with or without notice. Please keep your own copy of anything important.
+      </p>
+
+      <h2>Our right to delete any scheduler</h2>
+      <p>
+        The operator of the service, Gerry Hull, W1VE (Downeast Skunkworks), may suspend or permanently
+        delete any scheduler on {SITE_NAME}, together with all of its data (club details, logo, people,
+        radios, bookings and settings), at any time, for any reason or for no reason, at the operator&rsquo;s
+        sole discretion, with or without notice. This includes, but is not limited to, schedulers that
+        break these terms, appear abandoned, misrepresent a club or callsign, or cause cost or trouble
+        for the service. No explanation is owed. Deleted data cannot be recovered, and we are not liable
+        for any loss that results from a deletion.
       </p>
 
       <h2>Acceptable use</h2>
@@ -43,7 +53,8 @@ export default function Terms() {
         <li>Do not try to disrupt the service, probe its security, overload it, or access another club&rsquo;s data.</li>
       </ul>
       <p>
-        We may remove content or delete any scheduler that breaks these rules, without notice.
+        We may remove content that breaks these rules, and may delete any scheduler as described
+        above.
       </p>
 
       <h2>Your content and your data</h2>

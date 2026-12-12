@@ -92,6 +92,20 @@ Password hashing uses PBKDF2 with 100,000 iterations, which needs more CPU than 
 
 All settings are listed in `docs/DESIGN.md`, section 12.
 
+## Site owner console
+
+The operator of a deployment has a private page at `/owner` that lists every
+scheduler (with its super admin, size and activity) and can delete any of them.
+Only the address in the `OWNER_EMAIL` secret can sign in, using a one-time link
+emailed to that address (valid 15 minutes); no owner password is stored. Owner
+deletions are kept in a short log on the same page.
+
+```
+npx wrangler secret put OWNER_EMAIL
+```
+
+Without `OWNER_EMAIL` the console stays locked.
+
 ## Local development
 
 ```

@@ -1,3 +1,4 @@
+import { Link } from '../router.jsx';
 import LegalLayout from './LegalLayout.jsx';
 import { GITHUB_URL, LICENSE_URL, SITE_NAME } from '../config.js';
 
@@ -66,6 +67,12 @@ export default function Privacy() {
         tab. Deleting a club removes all of its data: club details, people, radios, bookings and logo.
         An administrator can also delete an individual person, which removes their bookings. Email
         already sent cannot be recalled.
+      </p>
+      <p>
+        The operator of the service may also delete any scheduler, and all of its data, at any time and
+        for any reason, as set out in the <Link href="/terms">Terms of Service</Link>. When that happens
+        we keep only a short log entry: the club&rsquo;s callsign and name, the date, and the reason, if
+        one was given.
       </p>
 
       <h2>Open source</h2>

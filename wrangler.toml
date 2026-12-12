@@ -42,4 +42,5 @@ MAILGUN_REGION = "US"
 NOTIFY_DELAY_MS = "120000"
 FEED_WAIT_MS = "25000"
 DEV_MODE = "false"
-# Secret, not a var:  wrangler secret put MAILGUN_API_KEY
+# Secrets, not vars:  wrangler secret put MAILGUN_API_KEY
+#                     wrangler secret put OWNER_EMAIL   (site owner console at /owner)

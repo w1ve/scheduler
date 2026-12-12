@@ -373,5 +373,6 @@
   "error.mail_not_configured": "Los nuevos registros están en pausa mientras se configura el correo electrónico. Vuelva a intentarlo pronto.",
   "start.done_title_nomail": "Su planificador se ha creado",
   "start.language_hint": "Las páginas de su planificador y todos sus correos usan este idioma. Los administradores pueden cambiarlo más tarde en los datos del club.",
-  "landing.hero_alt": "Una estación de radioclub remota con antenas en la nieve, conectada a cuatro operadores que la usan desde casa"
+  "landing.hero_alt": "Una estación de radioclub remota con antenas en la nieve, conectada a cuatro operadores que la usan desde casa",
+  "common.donate": "Donar"
 }

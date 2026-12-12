@@ -2130,3 +2130,46 @@ a.btn-primary:hover {
   border-color: var(--rr-primary);
   box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.25);
 }
+
+/* Site owner console (/owner). */
+.owner-page .panel {
+  margin-bottom: 1.25rem;
+}
+
+.owner-signin {
+  max-width: 440px;
+}
+
+.owner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.owner-search {
+  max-width: 360px;
+}
+
+.owner-table td {
+  vertical-align: top;
+}
+
+.owner-notice {
+  position: static;
+  margin-bottom: 1rem;
+}
+
+.owner-audit {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+/* Footer donate link stands out a little from the other links. */
+.site-footer-donate {
+  font-weight: 700;
+}

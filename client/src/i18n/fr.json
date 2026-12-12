@@ -373,5 +373,6 @@
   "error.mail_not_configured": "Les nouvelles inscriptions sont suspendues pendant la configuration de l'e-mail. Veuillez réessayer bientôt.",
   "start.done_title_nomail": "Votre planning a été créé",
   "start.language_hint": "Les pages de votre planning et tous ses e-mails utilisent cette langue. Les administrateurs peuvent la changer plus tard dans les détails du club.",
-  "landing.hero_alt": "Une station de radio-club distante avec ses antennes dans la neige, reliée à quatre opérateurs qui l'utilisent depuis chez eux"
+  "landing.hero_alt": "Une station de radio-club distante avec ses antennes dans la neige, reliée à quatre opérateurs qui l'utilisent depuis chez eux",
+  "common.donate": "Faire un don"
 }

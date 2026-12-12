@@ -5,7 +5,7 @@ import { clubApp } from './routes/club.js';
 
 export { ClubHub } from './hub.js';
 
-const SPA_PAGES = new Set(['/', '/get-started', '/privacy', '/terms']);
+const SPA_PAGES = new Set(['/', '/get-started', '/privacy', '/terms', '/owner']);
 
 const HTML_HEADERS = {
   'Content-Security-Policy':

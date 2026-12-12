@@ -251,6 +251,25 @@ export function resetLinkEmail(env, club, user, token) {
   );
 }
 
+// ------------------------------------------------------ site owner
+/** Sign-in link for the site owner console. English only: one recipient. */
+export function ownerLinkEmail(env, link) {
+  const t = makeT('en');
+  const site = { name: 'scheduler.remote.radio', callsign: '', hasLogo: false };
+  return build(
+    env, site, 'en',
+    'Your site owner sign-in link',
+    'Site owner sign-in',
+    [
+      { p: 'Someone asked to sign in to the scheduler.remote.radio owner console with this address.' },
+      { button: ['Open the owner console', link] },
+      { note: 'The link works once and expires in 15 minutes. If you did not ask for it, ignore this email; nothing changes.' },
+    ],
+    'Sign-in link for the owner console',
+    t
+  );
+}
+
 // ------------------------------------------------------ schedule changes
 const pad = (n) => String(n).padStart(2, '0');
 const fmtHm = (epoch) => {

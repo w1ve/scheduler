@@ -373,5 +373,6 @@
   "error.mail_not_configured": "Neue Anmeldungen sind pausiert, während der E-Mail-Versand eingerichtet wird. Bitte versuchen Sie es bald erneut.",
   "start.done_title_nomail": "Ihr Planer wurde erstellt",
   "start.language_hint": "Die Seiten Ihres Planers und alle seine E-Mails verwenden diese Sprache. Administratoren können sie später in den Clubdetails ändern.",
-  "landing.hero_alt": "Eine ferngesteuerte Clubstation mit Antennen im Schnee, verbunden mit vier Operatoren, die sie von zu Hause aus nutzen"
+  "landing.hero_alt": "Eine ferngesteuerte Clubstation mit Antennen im Schnee, verbunden mit vier Operatoren, die sie von zu Hause aus nutzen",
+  "common.donate": "Spenden"
 }

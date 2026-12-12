@@ -942,3 +942,96 @@ describe('club deletion', () => {
 });
 
 void nextIp;
+
+describe('site owner console', () => {
+  const OWNER = 'owner@example.org';
+  const ownerMail = async () => (await outbox()).find((m) => m.tag === 'owner-link' && m.recipients.includes(OWNER));
+  const tokenOf = (mail) => /owner\?token=([A-Za-z0-9_-]+)/.exec(mail.html)[1];
+
+  it('serves the /owner page and refuses the API without a session', async () => {
+    const page = await anon.raw('GET', '/owner');
+    assert.equal(page.status, 200);
+    assert.equal((await anon.get('/api/owner/clubs')).status, 401);
+    assert.equal((await anon.get('/api/owner/me')).status, 401);
+    // OWNER cannot be taken as a club callsign.
+    const check = await anon.get('/api/clubs/check?callsign=OWNER');
+    assert.equal(check.body.valid, false);
+  });
+
+  it('only emails a sign-in link to the owner address, and never says which address it is', async () => {
+    await anon.del('/api/dev/outbox');
+    const stranger = await new Client(srv.base).post('/api/owner/login-link', { email: 'someone@example.org' });
+    assert.equal(stranger.status, 200);
+    assert.deepEqual(stranger.body, { ok: true });
+    assert.equal((await outbox()).filter((m) => m.tag === 'owner-link').length, 0);
+
+    const owner = await new Client(srv.base).post('/api/owner/login-link', { email: '  Owner@Example.org ' });
+    assert.deepEqual(owner.body, { ok: true });
+    const mail = await ownerMail();
+    assert.ok(mail, 'owner link email sent');
+    assert.match(mail.html, /\/owner\?token=/);
+  });
+
+  it('signs in once per link, lists every club, and deletes any club with a typed confirmation', async () => {
+    const victim = await makeClub('OWNDEL1');
+    const radio = (await victim.sa.post(victim.api('/radios'), { name: 'IC-7300' })).body.radio;
+    const now = Math.floor(Date.now() / 1000);
+    await victim.sa.post(victim.api('/reservations'), { radioId: radio.id, startUtc: now - (now % 3600) + 3 * 3600, hours: 2 });
+    await makeClub('OWNKEEP1');
+
+    await anon.del('/api/dev/outbox');
+    const owner = new Client(srv.base);
+    await owner.post('/api/owner/login-link', { email: OWNER });
+    const token = tokenOf(await ownerMail());
+
+    const login = await owner.post('/api/owner/token-login', { token });
+    assert.equal(login.status, 200);
+    assert.equal(login.body.email, OWNER);
+    const setCookie = login.res.headers.get('set-cookie');
+    assert.match(setCookie, /rrs_owner=/);
+    assert.match(setCookie, /Path=\/api\/owner/);
+    assert.match(setCookie, /HttpOnly/);
+    assert.match(setCookie, /SameSite=Strict/);
+
+    // The same link cannot be used twice.
+    assert.equal((await new Client(srv.base).post('/api/owner/token-login', { token })).status, 400);
+    assert.equal((await new Client(srv.base).post('/api/owner/token-login', { token: 'nope' })).status, 400);
+
+    assert.equal((await owner.get('/api/owner/me')).body.email, OWNER);
+    const list = (await owner.get('/api/owner/clubs')).body.clubs;
+    const row = list.find((c) => c.callsign === 'OWNDEL1');
+    assert.ok(row && list.some((c) => c.callsign === 'OWNKEEP1'));
+    assert.equal(row.radios, 1);
+    assert.equal(row.reservations, 2);
+    assert.equal(row.users, 1);
+    assert.equal(row.superAdmin.callsign, victim.body.adminCallsign);
+
+    // A club super admin's session does not open the owner console.
+    assert.equal((await victim.sa.get('/api/owner/clubs')).status, 401);
+
+    // CSRF header required, and the callsign must be typed.
+    assert.equal((await owner.del('/api/owner/clubs/OWNDEL1', { confirm: 'OWNDEL1' }, { csrf: false })).status, 403);
+    assert.equal((await owner.del('/api/owner/clubs/OWNDEL1', { confirm: 'WRONG' })).status, 400);
+    assert.equal((await owner.del('/api/owner/clubs/NOSUCH9', { confirm: 'NOSUCH9' })).status, 404);
+
+    const del = await owner.del('/api/owner/clubs/OWNDEL1', { confirm: 'owndel1', reason: 'Test of owner removal' });
+    assert.equal(del.status, 200);
+    assert.equal((await anon.get('/OWNDEL1/api/club')).status, 404);
+    assert.equal((await anon.raw('GET', '/OWNDEL1')).status, 404);
+    assert.equal((await victim.sa.get(victim.api('/me'))).status, 404); // club gone entirely
+    assert.equal((await anon.get('/OWNKEEP1/api/club')).status, 200, 'other clubs untouched');
+
+    const audit = (await owner.get('/api/owner/audit')).body.entries;
+    assert.equal(audit[0].callsign, 'OWNDEL1');
+    assert.equal(audit[0].action, 'delete_club');
+    assert.match(audit[0].detail, /Test of owner removal/);
+    assert.match(audit[0].detail, /2 bookings/);
+
+    // The callsign is free again.
+    assert.equal((await anon.get('/api/clubs/check?callsign=OWNDEL1')).body.available, true);
+
+    // Sign out ends the session.
+    assert.equal((await owner.post('/api/owner/logout')).status, 200);
+    assert.equal((await owner.get('/api/owner/clubs')).status, 401);
+  });
+});

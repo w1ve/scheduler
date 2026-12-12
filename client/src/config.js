@@ -21,3 +21,6 @@ export const LANGUAGES = [
 
 // Must match section 7 of docs/DESIGN.md.
 export const STATUS_KEYS = ['available', 'radio_down', 'power_off', 'off_notice'];
+
+// Donations to support the free hosted service.
+export const DONATE_URL = 'https://remote.radio/#donate';

@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n/index.js';
 import { Link } from '../router.jsx';
-import { GITHUB_URL, LICENSE_URL } from '../config.js';
+import { DONATE_URL, GITHUB_URL, LICENSE_URL } from '../config.js';
 import LanguagePicker from './LanguagePicker.jsx';
 
 /** Footer shown on every page. */
@@ -20,6 +20,10 @@ export default function Footer() {
         <span aria-hidden="true">&middot;</span>
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           {t('common.github')}
+        </a>
+        <span aria-hidden="true">&middot;</span>
+        <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="site-footer-donate">
+          {t('common.donate')}
         </a>
       </nav>
       <LanguagePicker />

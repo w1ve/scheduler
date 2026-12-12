@@ -43,7 +43,7 @@ export async function startServer() {
 
   const args = [
     'wrangler', 'dev', '--local', '--port', String(port), '--persist-to', dir,
-    '--var', 'MAIL_ENABLED:false', '--var', 'DEV_MODE:true', '--var', 'NOTIFY_DELAY_MS:300', '--var', 'FEED_WAIT_MS:600',
+    '--var', 'MAIL_ENABLED:false', '--var', 'DEV_MODE:true', '--var', 'NOTIFY_DELAY_MS:300', '--var', 'FEED_WAIT_MS:600', '--var', 'OWNER_EMAIL:owner@example.org',
   ];
   const child = spawn('npx', args, { cwd: ROOT, shell: WIN, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';

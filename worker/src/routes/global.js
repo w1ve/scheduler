@@ -10,6 +10,7 @@ import { containsProfanity } from '../moderation.js';
 import { parseLogoDataUrl } from '../sanitize.js';
 import { sendMail } from '../mail.js';
 import { welcomeSuperAdmin } from '../emails.js';
+import { ownerApp } from './owner.js';
 
 export const globalApp = new Hono();
 
@@ -131,6 +132,9 @@ globalApp.post('/api/clubs', async (c) => {
   const site = String(env.SITE_URL || 'https://scheduler.remote.radio').replace(/\/+$/, '');
   return c.json({ club: { callsign, name: clubName, url: `${site}/${callsign}` }, emailSent }, 201);
 });
+
+// ------------------------------------------------------------ site owner
+globalApp.route('/api/owner', ownerApp);
 
 // ------------------------------------------------------------ dev outbox
 function requireDev(env) {

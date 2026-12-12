@@ -4,6 +4,7 @@ import GetStarted from './pages/GetStarted.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Terms from './pages/Terms.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Owner from './pages/Owner.jsx';
 import ClubApp from './club/ClubApp.jsx';
 
 const CLUB_RE = /^[A-Za-z0-9]{3,12}$/;
@@ -20,6 +21,7 @@ export default function App() {
     if (first === 'get-started') return <GetStarted />;
     if (first === 'privacy') return <Privacy />;
     if (first === 'terms') return <Terms />;
+    if (first === 'owner') return <Owner />;
   }
 
   if (CLUB_RE.test(segs[0]) && segs.length <= 2) {
