@@ -36,6 +36,13 @@ export default function GetStarted() {
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
+  // The club's language follows the site language picked in the header,
+  // until the person chooses one in the form itself.
+  const languageTouched = useRef(false);
+  useEffect(() => {
+    if (!languageTouched.current) set('language', lang);
+  }, [lang]);
+
   // Live availability check, debounced.
   useEffect(() => {
     const call = form.callsign;
@@ -229,13 +236,20 @@ export default function GetStarted() {
             </label>
             <label className="field">
               <span className="field-label">{t('start.language')}</span>
-              <select value={form.language} onChange={(e) => set('language', e.target.value)}>
+              <select
+                value={form.language}
+                onChange={(e) => {
+                  languageTouched.current = true;
+                  set('language', e.target.value);
+                }}
+              >
                 {LANGUAGES.map(([code, name]) => (
                   <option key={code} value={code}>
                     {name}
                   </option>
                 ))}
               </select>
+              <span className="field-hint">{t('start.language_hint')}</span>
             </label>
             <LogoPicker value={logo === null ? undefined : logo} onChange={setLogo} currentUrl={null} />
           </fieldset>

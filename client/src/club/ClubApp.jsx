@@ -62,6 +62,9 @@ export default function ClubApp({ callsign, mode, token }) {
     [errorText]
   );
 
+  // Leaving the club (e.g. back to the main site) restores the visitor's own language.
+  useEffect(() => () => setClubLang(null), [setClubLang]);
+
   // Club details are public; a 404 means no such scheduler.
   const loadClub = useCallback(async () => {
     setClubState('loading');

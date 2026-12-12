@@ -357,6 +357,7 @@
   "start.err_required": "Please fill in: {field}.",
   "start.intro": "Fill in the details below. We will email the first administrator a link to finish setting up.",
   "start.language": "Language",
+  "start.language_hint": "Your scheduler's pages and all of its emails use this language. Administrators can change it later in Club details.",
   "start.section_admin": "First administrator",
   "start.section_club": "Club or station",
   "start.title": "Create your scheduler",

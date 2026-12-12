@@ -2,8 +2,13 @@
  * Minimal i18n: flat JSON dictionaries, t(key, vars) with {name}
  * placeholders, English fallback per key.
  *
- * Language choice (DESIGN.md section 10): localStorage 'rrs.lang', then
- * navigator.languages, then the club language (inside a club), then 'en'.
+ * Language choice:
+ *  - Inside a club scheduler the club's language always applies. The club's
+ *    administrators set it (Administration > Club details), so every page and
+ *    every email for that club stays in one language.
+ *  - On the main site: the visitor's choice (localStorage 'rrs.lang', set by the
+ *    picker in the header), then navigator.languages, then 'en'. That choice is
+ *    also the default language of a club created from Get Started.
  */
 import { createContext, createElement, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import en from './en.json';
@@ -45,7 +50,7 @@ function browserLang() {
 
 /** The language to use given an optional club language. */
 export function resolveLang(clubLang) {
-  return storedLang() || browserLang() || normalise(clubLang) || 'en';
+  return normalise(clubLang) || storedLang() || browserLang() || 'en';
 }
 
 function interpolate(text, vars) {
@@ -117,8 +122,9 @@ export function I18nProvider({ children }) {
       }
       return err.data?.message || err.message || t('error.generic');
     };
-    return { lang, t, tx, errorText, setLang, setClubLang };
-  }, [lang, setLang]);
+    // inClub: the language is fixed by the club, so the picker is hidden.
+    return { lang, t, tx, errorText, setLang, setClubLang, inClub: !!normalise(clubLang) };
+  }, [lang, setLang, clubLang]);
 
   return createElement(I18nContext.Provider, { value }, children);
 }

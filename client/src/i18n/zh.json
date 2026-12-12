@@ -371,5 +371,6 @@
   "status.updated": "更新于 {date} {time} UTC",
   "status.updated_by": "{who} 更新于 {date} {time} UTC",
   "error.mail_not_configured": "邮件服务正在设置中，新注册暂停。请稍后再试。",
-  "start.done_title_nomail": "您的预约系统已创建"
+  "start.done_title_nomail": "您的预约系统已创建",
+  "start.language_hint": "您的预约系统的页面和所有邮件都将使用此语言。管理员之后可以在俱乐部详情中更改。"
 }

@@ -2109,3 +2109,22 @@ a.btn-primary:hover {
 .schedule .hour-col {
   white-space: nowrap;
 }
+
+/* Language picker in the top bar of the main site. */
+.lang-picker-header select {
+  background-color: var(--rr-dark-lighter, #2c3034);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--rr-font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-picker-header select:focus {
+  outline: none;
+  border-color: var(--rr-primary);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.25);
+}

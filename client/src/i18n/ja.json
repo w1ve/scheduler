@@ -371,5 +371,6 @@
   "status.updated": "{date} {time} UTC に更新",
   "status.updated_by": "{date} {time} UTC に {who} が更新",
   "error.mail_not_configured": "メールの設定中のため、新規登録を一時停止しています。しばらくしてからもう一度お試しください。",
-  "start.done_title_nomail": "スケジューラーを作成しました"
+  "start.done_title_nomail": "スケジューラーを作成しました",
+  "start.language_hint": "スケジューラーのページとすべてのメールはこの言語で表示されます。管理者は後でクラブの詳細から変更できます。"
 }

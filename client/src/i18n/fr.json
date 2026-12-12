@@ -371,5 +371,6 @@
   "status.updated": "Mis à jour le {date}, {time} UTC",
   "status.updated_by": "Mis à jour le {date}, {time} UTC par {who}",
   "error.mail_not_configured": "Les nouvelles inscriptions sont suspendues pendant la configuration de l'e-mail. Veuillez réessayer bientôt.",
-  "start.done_title_nomail": "Votre planning a été créé"
+  "start.done_title_nomail": "Votre planning a été créé",
+  "start.language_hint": "Les pages de votre planning et tous ses e-mails utilisent cette langue. Les administrateurs peuvent la changer plus tard dans les détails du club."
 }

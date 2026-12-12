@@ -398,9 +398,7 @@ is written in the club language (strings in `worker/src/i18n/emails/<lang>.json`
 
 **Language.** Nine languages: `en fr de it es nl el ja zh` (zh = Simplified
 Chinese). Flat JSON dictionaries in `client/src/i18n/<lang>.json`; `t(key, vars)`
-replaces `{name}` placeholders. Choice order: `localStorage['rrs.lang']`, then
-`navigator.languages`, then (inside a club) the club language, then `en`.
-`LanguagePicker` in the footer sets it. Dates use `Intl.DateTimeFormat(lang, {timeZone:'UTC'})`.
+replaces `{name}` placeholders. Inside a club scheduler the **club language always`napplies** (set by its administrators in Club details), so every page and email`nfor that club stays in one language and no picker is shown. On the main site the`norder is `localStorage['rrs.lang']` (the picker in the header and footer), then`n`navigator.languages`, then `en`; that choice is the default language of a club`ncreated from Get Started. Dates use `Intl.DateTimeFormat(lang, {timeZone:'UTC'})`.
 The Privacy Policy and Terms are English only, with a translated note saying so.
 
 **Pages.**

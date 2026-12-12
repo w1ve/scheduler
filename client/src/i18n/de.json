@@ -371,5 +371,6 @@
   "status.updated": "Aktualisiert {date}, {time} UTC",
   "status.updated_by": "Aktualisiert {date}, {time} UTC von {who}",
   "error.mail_not_configured": "Neue Anmeldungen sind pausiert, während der E-Mail-Versand eingerichtet wird. Bitte versuchen Sie es bald erneut.",
-  "start.done_title_nomail": "Ihr Planer wurde erstellt"
+  "start.done_title_nomail": "Ihr Planer wurde erstellt",
+  "start.language_hint": "Die Seiten Ihres Planers und alle seine E-Mails verwenden diese Sprache. Administratoren können sie später in den Clubdetails ändern."
 }

@@ -1,6 +1,7 @@
 import { Link } from '../router.jsx';
 import { SITE_NAME } from '../config.js';
 import { useI18n } from '../i18n/index.js';
+import LanguagePicker from './LanguagePicker.jsx';
 
 /** Top bar for the site pages (not used inside a club). */
 export default function SiteHeader() {
@@ -15,6 +16,9 @@ export default function SiteHeader() {
             <span>{t('common.tagline')}</span>
           </div>
         </Link>
+        <div className="header-right">
+          <LanguagePicker className="lang-picker-header" />
+        </div>
       </div>
     </header>
   );
