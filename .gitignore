@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.wrangler/
+.wrangler-test*/
+.dev.vars
+desktop/target/
+*.log

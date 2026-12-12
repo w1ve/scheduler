@@ -1,0 +1,32 @@
+{
+  "name": "remote-radio-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, open-source booking scheduler for remote amateur radio stations, running on Cloudflare Workers + D1.",
+  "license": "MIT",
+  "author": "Gerry Hull W1VE (Downeast Skunkworks)",
+  "homepage": "https://scheduler.remote.radio",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build && wrangler d1 migrations apply DB --local && wrangler dev --local --var DEV_MODE:true --var MAIL_ENABLED:false",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "test": "vite build && node --test --test-force-exit \"test/**/*.test.js\"",
+    "deploy": "vite build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "xss": "^1.0.15"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.4.1",
+    "vite": "6.3.5",
+    "wrangler": "^4.20.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
