@@ -346,7 +346,7 @@
   "start.create": "Crea il sito del calendario",
   "start.creating": "Creazione…",
   "start.done_address": "L'indirizzo del suo calendario:",
-  "start.done_email_failed": "Non è stato possibile inviare l'e-mail di benvenuto. Contatti il progetto tramite GitHub.",
+  "start.done_email_failed": "Non è stato possibile inviare l'email di benvenuto a {email}. Apra l'indirizzo del suo calendario e scelga «Inviami un link di accesso via e-mail» per completare la configurazione. Se anche questa email non arriva, contatti il progetto tramite GitHub.",
   "start.done_next": "Il link nell'e-mail è valido per 7 giorni.",
   "start.done_text": "Il suo calendario è stato creato. Abbiamo inviato un'e-mail di benvenuto a {email} con un link per completare la configurazione.",
   "start.done_title": "Controlli la sua e-mail",
@@ -370,5 +370,6 @@
   "status.unset": "Stato non impostato",
   "status.updated": "Aggiornato il {date}, {time} UTC",
   "status.updated_by": "Aggiornato il {date}, {time} UTC da {who}",
-  "error.mail_not_configured": "Le nuove iscrizioni sono sospese mentre viene configurata l'email. Riprovi più tardi."
+  "error.mail_not_configured": "Le nuove iscrizioni sono sospese mentre viene configurata l'email. Riprovi più tardi.",
+  "start.done_title_nomail": "Il suo calendario è stato creato"
 }

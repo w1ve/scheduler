@@ -346,7 +346,7 @@
   "start.create": "创建调度器网站",
   "start.creating": "正在创建…",
   "start.done_address": "您的调度器地址:",
-  "start.done_email_failed": "欢迎邮件发送失败。请通过 GitHub 联系项目团队。",
+  "start.done_email_failed": "无法向 {email} 发送欢迎邮件。请打开您的预约系统地址，选择“通过邮件发送登录链接”来完成设置。如果仍然收不到邮件，请通过 GitHub 联系本项目。",
   "start.done_next": "邮件中的链接有效期为 7 天。",
   "start.done_text": "您的调度器已创建。我们已向 {email} 发送了欢迎邮件,其中包含完成设置的链接。",
   "start.done_title": "请查收邮件",
@@ -370,5 +370,6 @@
   "status.unset": "未设置状态",
   "status.updated": "更新于 {date} {time} UTC",
   "status.updated_by": "{who} 更新于 {date} {time} UTC",
-  "error.mail_not_configured": "邮件服务正在设置中，新注册暂停。请稍后再试。"
+  "error.mail_not_configured": "邮件服务正在设置中，新注册暂停。请稍后再试。",
+  "start.done_title_nomail": "您的预约系统已创建"
 }

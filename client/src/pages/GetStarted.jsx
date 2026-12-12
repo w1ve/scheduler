@@ -127,18 +127,21 @@ export default function GetStarted() {
       <div className="site">
         <SiteHeader />
         <main className="page page-narrow">
-          <h1 className="page-title">{t('start.done_title')}</h1>
-          <p>{t('start.done_text', { email: form.adminEmail.trim() })}</p>
+          <h1 className="page-title">
+            {t(done.emailSent === false ? 'start.done_title_nomail' : 'start.done_title')}
+          </h1>
+          {done.emailSent !== false && <p>{t('start.done_text', { email: form.adminEmail.trim() })}</p>}
           <p className="done-address">
             <strong>{t('start.done_address')}</strong>{' '}
             <a href={url}>{url}</a>
           </p>
-          {done.emailSent === false && (
+          {done.emailSent === false ? (
             <p className="login-error" role="alert">
-              {t('start.done_email_failed')}
+              {t('start.done_email_failed', { email: form.adminEmail.trim() })}
             </p>
+          ) : (
+            <p className="muted">{t('start.done_next')}</p>
           )}
-          <p className="muted">{t('start.done_next')}</p>
           <p>
             <Link href="/" className="btn btn-ghost">
               {t('common.home')}

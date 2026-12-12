@@ -346,7 +346,7 @@
   "start.create": "Scheduler-Website erstellen",
   "start.creating": "Wird erstellt…",
   "start.done_address": "Ihre Scheduler-Adresse:",
-  "start.done_email_failed": "Die Willkommens-E-Mail konnte nicht gesendet werden. Bitte kontaktieren Sie das Projekt über GitHub.",
+  "start.done_email_failed": "Die Willkommens-E-Mail an {email} konnte nicht gesendet werden. Öffnen Sie die Adresse Ihres Planers und wählen Sie „Anmelde-Link per E-Mail senden“, um die Einrichtung abzuschließen. Kommt auch diese E-Mail nicht an, wenden Sie sich bitte über GitHub an das Projekt.",
   "start.done_next": "Der Link in der E-Mail ist 7 Tage gültig.",
   "start.done_text": "Ihr Scheduler wurde erstellt. Wir haben eine Willkommens-E-Mail mit einem Link zum Abschluss der Einrichtung an {email} gesendet.",
   "start.done_title": "Prüfen Sie Ihr Postfach",
@@ -370,5 +370,6 @@
   "status.unset": "Status nicht gesetzt",
   "status.updated": "Aktualisiert {date}, {time} UTC",
   "status.updated_by": "Aktualisiert {date}, {time} UTC von {who}",
-  "error.mail_not_configured": "Neue Anmeldungen sind pausiert, während der E-Mail-Versand eingerichtet wird. Bitte versuchen Sie es bald erneut."
+  "error.mail_not_configured": "Neue Anmeldungen sind pausiert, während der E-Mail-Versand eingerichtet wird. Bitte versuchen Sie es bald erneut.",
+  "start.done_title_nomail": "Ihr Planer wurde erstellt"
 }

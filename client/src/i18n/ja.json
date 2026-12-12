@@ -346,7 +346,7 @@
   "start.create": "スケジューラーサイトを作成",
   "start.creating": "作成中…",
   "start.done_address": "スケジューラーのアドレス:",
-  "start.done_email_failed": "ウェルカムメールを送信できませんでした。GitHub からプロジェクトにお問い合わせください。",
+  "start.done_email_failed": "{email} にウェルカムメールを送信できませんでした。スケジューラーのアドレスを開き、「サインインリンクをメールで送る」を選んで設定を完了してください。そのメールも届かない場合は、GitHub からプロジェクトにご連絡ください。",
   "start.done_next": "メール内のリンクの有効期間は7日間です。",
   "start.done_text": "スケジューラーを作成しました。セットアップを完了するためのリンクを記載したウェルカムメールを {email} に送信しました。",
   "start.done_title": "メールをご確認ください",
@@ -370,5 +370,6 @@
   "status.unset": "ステータス未設定",
   "status.updated": "{date} {time} UTC に更新",
   "status.updated_by": "{date} {time} UTC に {who} が更新",
-  "error.mail_not_configured": "メールの設定中のため、新規登録を一時停止しています。しばらくしてからもう一度お試しください。"
+  "error.mail_not_configured": "メールの設定中のため、新規登録を一時停止しています。しばらくしてからもう一度お試しください。",
+  "start.done_title_nomail": "スケジューラーを作成しました"
 }

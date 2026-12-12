@@ -346,7 +346,7 @@
   "start.create": "Schedulersite aanmaken",
   "start.creating": "Aanmaken…",
   "start.done_address": "Het adres van je scheduler:",
-  "start.done_email_failed": "De welkomstmail kon niet worden verzonden. Neem contact op met het project via GitHub.",
+  "start.done_email_failed": "We konden de welkomstmail niet naar {email} sturen. Open het adres van je planner en kies \"Mail me een aanmeldlink\" om de installatie af te ronden. Komt die e-mail ook niet aan, neem dan via GitHub contact op met het project.",
   "start.done_next": "De link in de e-mail is 7 dagen geldig.",
   "start.done_text": "Je scheduler is aangemaakt. We hebben een welkomstmail met een link om de installatie af te ronden naar {email} gestuurd.",
   "start.done_title": "Controleer je e-mail",
@@ -370,5 +370,6 @@
   "status.unset": "Status niet ingesteld",
   "status.updated": "Bijgewerkt {date}, {time} UTC",
   "status.updated_by": "Bijgewerkt {date}, {time} UTC door {who}",
-  "error.mail_not_configured": "Nieuwe aanmeldingen zijn gepauzeerd terwijl e-mail wordt ingesteld. Probeer het binnenkort opnieuw."
+  "error.mail_not_configured": "Nieuwe aanmeldingen zijn gepauzeerd terwijl e-mail wordt ingesteld. Probeer het binnenkort opnieuw.",
+  "start.done_title_nomail": "Je planner is aangemaakt"
 }

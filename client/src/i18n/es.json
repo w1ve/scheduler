@@ -346,7 +346,7 @@
   "start.create": "Crear sitio del programador",
   "start.creating": "Creando…",
   "start.done_address": "La dirección de su programador:",
-  "start.done_email_failed": "No se pudo enviar el correo de bienvenida. Póngase en contacto con el proyecto a través de GitHub.",
+  "start.done_email_failed": "No pudimos enviar el correo de bienvenida a {email}. Abra la dirección de su planificador y elija «Envíeme un enlace de acceso por correo» para terminar la configuración. Si ese correo tampoco llega, contacte con el proyecto a través de GitHub.",
   "start.done_next": "El enlace del correo es válido durante 7 días.",
   "start.done_text": "Su programador ha sido creado. Hemos enviado un correo de bienvenida a {email} con un enlace para terminar la configuración.",
   "start.done_title": "Revise su correo",
@@ -370,5 +370,6 @@
   "status.unset": "Estado sin definir",
   "status.updated": "Actualizado el {date}, {time} UTC",
   "status.updated_by": "Actualizado el {date}, {time} UTC por {who}",
-  "error.mail_not_configured": "Los nuevos registros están en pausa mientras se configura el correo electrónico. Vuelva a intentarlo pronto."
+  "error.mail_not_configured": "Los nuevos registros están en pausa mientras se configura el correo electrónico. Vuelva a intentarlo pronto.",
+  "start.done_title_nomail": "Su planificador se ha creado"
 }

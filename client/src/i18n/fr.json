@@ -346,7 +346,7 @@
   "start.create": "Créer le site du planning",
   "start.creating": "Création…",
   "start.done_address": "L'adresse de votre planning :",
-  "start.done_email_failed": "L'e-mail de bienvenue n'a pas pu être envoyé. Veuillez contacter le projet via GitHub.",
+  "start.done_email_failed": "Nous n'avons pas pu envoyer l'e-mail de bienvenue à {email}. Ouvrez l'adresse de votre planning et choisissez « Envoyez-moi un lien de connexion par e-mail » pour terminer la configuration. Si cet e-mail n'arrive pas non plus, contactez le projet via GitHub.",
   "start.done_next": "Le lien dans l'e-mail est valable 7 jours.",
   "start.done_text": "Votre planning a été créé. Nous avons envoyé un e-mail de bienvenue à {email} avec un lien pour terminer la configuration.",
   "start.done_title": "Consultez votre e-mail",
@@ -370,5 +370,6 @@
   "status.unset": "Statut non défini",
   "status.updated": "Mis à jour le {date}, {time} UTC",
   "status.updated_by": "Mis à jour le {date}, {time} UTC par {who}",
-  "error.mail_not_configured": "Les nouvelles inscriptions sont suspendues pendant la configuration de l'e-mail. Veuillez réessayer bientôt."
+  "error.mail_not_configured": "Les nouvelles inscriptions sont suspendues pendant la configuration de l'e-mail. Veuillez réessayer bientôt.",
+  "start.done_title_nomail": "Votre planning a été créé"
 }
