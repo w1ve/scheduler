@@ -37,6 +37,17 @@ globalApp.get('/api/clubs/check', async (c) => {
 globalApp.post('/api/clubs', async (c) => {
   const env = c.env;
   const ip = clientIp(c.req.raw);
+  // Without a working mail setup the new super admin would never get the
+  // setup link, leaving a club nobody can sign in to. Refuse until it exists.
+  if (env.MAIL_ENABLED !== 'false' && !env.MAILGUN_API_KEY) {
+    return c.json(
+      {
+        error: 'mail_not_configured',
+        message: 'New sign-ups are paused while email is being set up. Please try again soon.',
+      },
+      503
+    );
+  }
   await enforce(env, `create-club:${ip}`, LIMITS.createClub);
   const b = await readBody(c);
 

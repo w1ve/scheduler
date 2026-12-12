@@ -369,5 +369,6 @@
   "status.set_to": "Η κατάσταση του {radio} ορίστηκε σε \"{status}\".",
   "status.unset": "Η κατάσταση δεν έχει οριστεί",
   "status.updated": "Ενημερώθηκε {date}, {time} UTC",
-  "status.updated_by": "Ενημερώθηκε {date}, {time} UTC από {who}"
+  "status.updated_by": "Ενημερώθηκε {date}, {time} UTC από {who}",
+  "error.mail_not_configured": "Οι νέες εγγραφές έχουν ανασταλεί όσο ρυθμίζεται το email. Δοκιμάστε ξανά σύντομα."
 }

@@ -369,5 +369,6 @@
   "status.set_to": "Status von {radio} auf „{status}“ gesetzt.",
   "status.unset": "Status nicht gesetzt",
   "status.updated": "Aktualisiert {date}, {time} UTC",
-  "status.updated_by": "Aktualisiert {date}, {time} UTC von {who}"
+  "status.updated_by": "Aktualisiert {date}, {time} UTC von {who}",
+  "error.mail_not_configured": "Neue Anmeldungen sind pausiert, während der E-Mail-Versand eingerichtet wird. Bitte versuchen Sie es bald erneut."
 }

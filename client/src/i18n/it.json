@@ -369,5 +369,6 @@
   "status.set_to": "Stato di {radio} impostato su \"{status}\".",
   "status.unset": "Stato non impostato",
   "status.updated": "Aggiornato il {date}, {time} UTC",
-  "status.updated_by": "Aggiornato il {date}, {time} UTC da {who}"
+  "status.updated_by": "Aggiornato il {date}, {time} UTC da {who}",
+  "error.mail_not_configured": "Le nuove iscrizioni sono sospese mentre viene configurata l'email. Riprovi più tardi."
 }

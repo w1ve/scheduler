@@ -6,6 +6,10 @@ main = "worker/src/index.js"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Hosted service hostname. Self-hosters: change to your own hostname (the zone
+# must be on your Cloudflare account), or remove to use *.workers.dev.
+routes = [{ pattern = "scheduler.remote.radio", custom_domain = true }]
+
 # Built client (vite build -> dist/). The Worker runs first so it can route
 # /<CLUBCALL> paths, then hands static files to the ASSETS binding.
 [assets]
@@ -16,8 +20,9 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "remote-radio-scheduler"
-# Replace with the id printed by `wrangler d1 create remote-radio-scheduler`.
-database_id = "00000000-0000-0000-0000-000000000000"
+# The hosted service's database. Self-hosters: replace with the id printed by
+# `wrangler d1 create remote-radio-scheduler`.
+database_id = "c6b8324b-8e5e-4a71-8485-743beada35d0"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]

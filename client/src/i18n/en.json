@@ -178,6 +178,7 @@
   "error.invalid_location": "Enter a grid square (like FN43rp) or latitude, longitude.",
   "error.invalid_status": "That status is not valid.",
   "error.invalid_token": "This link has expired or has already been used.",
+  "error.mail_not_configured": "New sign-ups are paused while email is being set up. Please try again soon.",
   "error.network": "Could not reach the server. Check your connection and try again.",
   "error.not_found": "That item was not found. It may have been removed.",
   "error.not_signed_in": "You are not signed in.",

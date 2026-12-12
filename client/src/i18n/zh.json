@@ -369,5 +369,6 @@
   "status.set_to": "{radio} 的状态已设为“{status}”。",
   "status.unset": "未设置状态",
   "status.updated": "更新于 {date} {time} UTC",
-  "status.updated_by": "{who} 更新于 {date} {time} UTC"
+  "status.updated_by": "{who} 更新于 {date} {time} UTC",
+  "error.mail_not_configured": "邮件服务正在设置中，新注册暂停。请稍后再试。"
 }
