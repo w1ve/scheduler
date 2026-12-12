@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 /**
  * End-to-end tests against `wrangler dev --local` (see test/harness.js).
  * Run: node --test --test-force-exit "test/**\/*.test.js"
@@ -50,13 +51,28 @@ async function makeClub(call, extra = {}, password = 'correct-horse-9') {
   return { call, sa, body, password, api: (p2) => `/${call}/api${p2}` };
 }
 
+const EMAIL_LANGS = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'el', 'ja', 'zh'];
+const emailDicts = new Map();
+function readEmailDict(lang) {
+  if (!emailDicts.has(lang)) {
+    const file = new URL(`../worker/src/i18n/emails/${lang}.json`, import.meta.url);
+    emailDicts.set(lang, JSON.parse(readFileSync(file, 'utf8')));
+  }
+  return emailDicts.get(lang);
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /** Invite a person, read the temporary password from the outbox, sign in and choose a password. */
 async function addPerson(club, actor, { callsign, role, email }, finalPassword = 'my-new-password-1') {
   email ??= `${callsign.toLowerCase()}@example.org`;
   const r = await actor.post(club.api('/users'), { callsign, firstName: 'First', lastName: callsign, email, role });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   const mail = (await outbox()).find((m) => m.recipients.includes(email));
-  const temp = /Temporary password: (\S+)/.exec(mail.text)[1];
+  // The label is in the club's language; accept any of the translations.
+  const labels = EMAIL_LANGS.map((l) => readEmailDict(l)['common.password_label']).filter(Boolean);
+  const m = labels.map((label) => new RegExp(`${escapeRe(label)}\\s*[:：]\\s*(\\S+)`).exec(mail.text)).find(Boolean);
+  assert.ok(m, `temporary password not found in: ${mail.text.slice(0, 300)}`);
+  const temp = m[1];
   const c = new Client(srv.base);
   const l = await c.post(club.api('/login'), { login: callsign, password: temp });
   assert.equal(l.status, 200, JSON.stringify(l.body));
@@ -352,7 +368,11 @@ describe('people and roles', () => {
     const mail = (await outbox()).find((m) => m.recipients.includes('adm1@example.org'));
     assert.equal(mail.tag, 'invite');
     assert.match(mail.subject, /administrator/i);
-    const temp = /Temporary password: (\S+)/.exec(mail.text)[1];
+    // The label is in the club's language; accept any of the translations.
+  const labels = EMAIL_LANGS.map((l) => readEmailDict(l)['common.password_label']).filter(Boolean);
+  const m = labels.map((label) => new RegExp(`${escapeRe(label)}\\s*[:：]\\s*(\\S+)`).exec(mail.text)).find(Boolean);
+  assert.ok(m, `temporary password not found in: ${mail.text.slice(0, 300)}`);
+  const temp = m[1];
     assert.match(temp, /^[ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789]{12}$/);
     assert.ok(mail.html.includes(temp));
     assert.match(mail.text, /\/PEOPLE1/);
@@ -443,7 +463,11 @@ describe('people and roles', () => {
     const r = await admin.c.post(club.api(`/users/${op.id}/reset-password`));
     assert.deepEqual(r.body, { ok: true, emailSent: true });
     const mail = (await outbox()).find((m) => m.recipients.includes('olive@example.org'));
-    const temp = /Temporary password: (\S+)/.exec(mail.text)[1];
+    // The label is in the club's language; accept any of the translations.
+  const labels = EMAIL_LANGS.map((l) => readEmailDict(l)['common.password_label']).filter(Boolean);
+  const m = labels.map((label) => new RegExp(`${escapeRe(label)}\\s*[:：]\\s*(\\S+)`).exec(mail.text)).find(Boolean);
+  assert.ok(m, `temporary password not found in: ${mail.text.slice(0, 300)}`);
+  const temp = m[1];
     assert.equal((await op.c.get(club.api('/radios'))).status, 401); // old sessions are gone
     const c = new Client(srv.base);
     const l = await c.post(club.api('/login'), { login: 'OP1', password: temp });

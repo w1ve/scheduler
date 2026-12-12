@@ -9,12 +9,13 @@ import fr from './i18n/emails/fr.json';
 import de from './i18n/emails/de.json';
 import it from './i18n/emails/it.json';
 import es from './i18n/emails/es.json';
+import pt from './i18n/emails/pt.json';
 import nl from './i18n/emails/nl.json';
 import el from './i18n/emails/el.json';
 import ja from './i18n/emails/ja.json';
 import zh from './i18n/emails/zh.json';
 
-const DICTS = { en, fr, de, it, es, nl, el, ja, zh };
+const DICTS = { en, fr, de, it, es, pt, nl, el, ja, zh };
 
 export function makeT(lang) {
   const dict = DICTS[lang] ?? en;

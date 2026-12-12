@@ -1,4 +1,4 @@
-/** Station statuses (docs/DESIGN.md section 7) with labels in the nine UI languages. */
+/** Station statuses (docs/DESIGN.md section 7) with labels in the ten UI languages. */
 
 export const STATUS_KEYS = ['available', 'radio_down', 'power_off', 'off_notice'];
 
@@ -9,6 +9,7 @@ export const STATUS_LABELS = {
     de: 'Verfügbar, Internetverbindung prüfen',
     it: 'Disponibile, controlla la connessione internet',
     es: 'Disponible, compruebe la conexión a internet',
+    pt: 'Disponível, verifique a internet',
     nl: 'Beschikbaar, controleer de internetverbinding',
     el: 'Διαθέσιμο, ελέγξτε το διαδίκτυο',
     ja: '利用可能(インターネット接続をご確認ください)',
@@ -20,6 +21,7 @@ export const STATUS_LABELS = {
     de: 'Funkgerät ausgefallen',
     it: 'Radio non funzionante',
     es: 'Radio averiada',
+    pt: 'Rádio com defeito',
     nl: 'Radio buiten werking',
     el: 'Ο πομποδέκτης είναι εκτός λειτουργίας',
     ja: '無線機停止中',
@@ -31,6 +33,7 @@ export const STATUS_LABELS = {
     de: 'Strom aus',
     it: 'Alimentazione spenta',
     es: 'Sin alimentación',
+    pt: 'Desligada',
     nl: 'Stroom uit',
     el: 'Χωρίς ρεύμα',
     ja: '電源オフ',
@@ -42,6 +45,7 @@ export const STATUS_LABELS = {
     de: 'Bis auf Weiteres außer Betrieb',
     it: 'Spento fino a nuovo avviso',
     es: 'Apagado hasta nuevo aviso',
+    pt: 'Fora do ar até novo aviso',
     nl: 'Uit tot nader order',
     el: 'Εκτός λειτουργίας μέχρι νεωτέρας',
     ja: '追ってお知らせするまで停止',

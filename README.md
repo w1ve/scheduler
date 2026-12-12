@@ -21,7 +21,7 @@ own copy for little or no money.
 - Live desktop display for the radio computer, updated within about a second of any change.
 - Email notifications: one batched message to everyone when the schedule changes, plus welcome, invitation and sign-in link emails.
 - Administrators and operators, with temporary passwords that must be changed at first sign-in, and "email me a sign-in link".
-- Nine languages: English, French, German, Italian, Spanish, Dutch, Greek, Japanese and Simplified Chinese.
+- Ten languages: English, French, German, Italian, Spanish, Portuguese (Brazil), Dutch, Greek, Japanese and Simplified Chinese.
 - All times are UTC, so everyone sees the same hours.
 - Free and open source (MIT).
 
@@ -125,7 +125,7 @@ wrangler.toml      Worker configuration
 
 ## Translations
 
-The interface and the emails are available in nine languages: `en fr de it es nl el ja zh`.
+The interface and the emails are available in ten languages: `en fr de it es pt nl el ja zh`.
 
 - Interface strings: `client/src/i18n/<lang>.json`
 - Email strings: `worker/src/i18n/emails/<lang>.json`

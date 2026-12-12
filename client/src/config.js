@@ -12,6 +12,7 @@ export const LANGUAGES = [
   ['de', 'Deutsch'],
   ['it', 'Italiano'],
   ['es', 'Espa\u00f1ol'],
+  ['pt', 'Portugu\u00eas'],
   ['nl', 'Nederlands'],
   ['el', '\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac'],
   ['ja', '\u65e5\u672c\u8a9e'],

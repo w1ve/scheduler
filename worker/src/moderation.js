@@ -32,6 +32,9 @@ const WORDS = [
   // Spanish
   'cabron', 'cabrona', 'carajo', 'gilipollas', 'hijueputa', 'joder', 'jodete', 'marica',
   'maricon', 'mierda', 'pendejo', 'pendeja', 'polla', 'puta', 'puto', 'verga', 'zorra', 'culero',
+  // Portuguese
+  'porra', 'caralho', 'foder', 'fodase', 'fodido', 'foda', 'buceta', 'boceta', 'arrombado', 'arrombada',
+  'viado', 'cuzao', 'babaca', 'piranha', 'vagabunda', 'putaria', 'punheta', 'xoxota',
   // Dutch
   'klootzak', 'kut', 'kutwijf', 'lul', 'neuken', 'hoer', 'tering', 'mongool', 'flikker',
   'godverdomme',
@@ -44,7 +47,7 @@ const STEMS = [
   // English
   'fuck', 'motherf', 'shit', 'nigger', 'nigga', 'faggot', 'cocksuck', 'whore',
   // Other Latin-script languages
-  'enculé', 'encule', 'arschloch', 'hurensohn', 'vaffancul', 'hijodeputa', 'hijueputa', 'klootzak',
+  'enculé', 'encule', 'filhodaputa', 'arschloch', 'hurensohn', 'vaffancul', 'hijodeputa', 'hijueputa', 'klootzak',
   // Japanese
   'くそったれ', 'クソッタレ', 'ちんこ', 'チンコ', 'まんこ', 'マンコ', 'ちんぽ', 'チンポ', '死ね',
   'くたばれ', 'ファック', 'きちがい', 'キチガイ', 'ばか野郎', 'バカ野郎', '売春婦',
