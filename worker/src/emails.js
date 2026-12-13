@@ -11,11 +11,15 @@ import it from './i18n/emails/it.json';
 import es from './i18n/emails/es.json';
 import pt from './i18n/emails/pt.json';
 import nl from './i18n/emails/nl.json';
+import da from './i18n/emails/da.json';
+import sv from './i18n/emails/sv.json';
+import fi from './i18n/emails/fi.json';
+import hr from './i18n/emails/hr.json';
 import el from './i18n/emails/el.json';
 import ja from './i18n/emails/ja.json';
 import zh from './i18n/emails/zh.json';
 
-const DICTS = { en, fr, de, it, es, pt, nl, el, ja, zh };
+const DICTS = { en, fr, de, it, es, pt, nl, da, sv, fi, hr, el, ja, zh };
 
 export function makeT(lang) {
   const dict = DICTS[lang] ?? en;

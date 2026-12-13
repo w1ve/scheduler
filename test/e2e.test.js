@@ -51,7 +51,7 @@ async function makeClub(call, extra = {}, password = 'correct-horse-9') {
   return { call, sa, body, password, api: (p2) => `/${call}/api${p2}` };
 }
 
-const EMAIL_LANGS = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'el', 'ja', 'zh'];
+const EMAIL_LANGS = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'da', 'sv', 'fi', 'hr', 'el', 'ja', 'zh'];
 const emailDicts = new Map();
 function readEmailDict(lang) {
   if (!emailDicts.has(lang)) {

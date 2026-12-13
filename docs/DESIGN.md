@@ -42,7 +42,7 @@ scheduler/
     limits.js                 D1-backed rate limiter
     mail.js                   Mailgun sender + dev outbox
     emails.js                 HTML/text email templates (inline CSS)
-    i18n/emails/<lang>.json   email strings, 10 languages
+    i18n/emails/<lang>.json   email strings, 14 languages
     moderation.js             bad-language filter (copied from 7Q server/moderation.js)
     sanitize.js               HTML allowlist for the station information page (npm "xss")
     location.js               grid square / lat,lon parser (copied from 7Q server/location.js)
@@ -54,7 +54,7 @@ scheduler/
     public/img/               desktop-example.png, desktop-panel.png, logo-mark.svg
     src/
       main.jsx, App.jsx (top-level router), api.js, time.js, router.js, config.js
-      i18n/index.js, i18n/<lang>.json (10 languages)
+      i18n/index.js, i18n/<lang>.json (14 languages)
       styles.css               based on the 7Q styles (same palette and fonts)
       pages/ Landing.jsx, GetStarted.jsx, Privacy.jsx, Terms.jsx, NotFound.jsx
       club/ ClubApp.jsx, Header.jsx, Login.jsx, TokenLogin.jsx, ChangePassword.jsx,
@@ -396,7 +396,7 @@ is written in the club language (strings in `worker/src/i18n/emails/<lang>.json`
 
 ## 10. Client
 
-**Language.** Ten languages: `en fr de it es pt nl el ja zh` (pt = Brazilian Portuguese, zh = Simplified
+**Language.** Fourteen languages: `en fr de it es pt nl da sv fi hr el ja zh` (pt = Brazilian Portuguese, zh = Simplified
 Chinese). Flat JSON dictionaries in `client/src/i18n/<lang>.json`; `t(key, vars)`
 replaces `{name}` placeholders. Inside a club scheduler the **club language always`napplies** (set by its administrators in Club details), so every page and email`nfor that club stays in one language and no picker is shown. On the main site the`norder is `localStorage['rrs.lang']` (the picker in the header and footer), then`n`navigator.languages`, then `en`; that choice is the default language of a club`ncreated from Get Started. Dates use `Intl.DateTimeFormat(lang, {timeZone:'UTC'})`.
 The Privacy Policy and Terms are English only, with a translated note saying so.
@@ -407,7 +407,7 @@ The Privacy Policy and Terms are English only, with a translated note saying so.
   scheduler for remote amateur radio stations"), big **GET Started** button,
   feature grid (day/month views, one-hour blocks up to 48 at a time, special
   events, station status, station configuration, live desktop display, email
-  notifications, administrators and operators, 10 languages, UTC everywhere,
+  notifications, administrators and operators, 14 languages, UTC everywhere,
   free and open source), a section on the live desktop display with
   `img/desktop-example.png` and `img/desktop-panel.png`, a section showing the
   four statuses with their colours, a section on station configuration and the

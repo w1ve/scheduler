@@ -38,6 +38,14 @@ const WORDS = [
   // Dutch
   'klootzak', 'kut', 'kutwijf', 'lul', 'neuken', 'hoer', 'tering', 'mongool', 'flikker',
   'godverdomme',
+  // Danish
+  'fisse', 'luder', 'kælling', 'røvhul', 'kneppe', 'lort', 'pikhoved',
+  // Swedish
+  'fitta', 'kuk', 'jävla', 'jävel', 'knulla', 'subba', 'kuksugare', 'rövhål',
+  // Finnish
+  'vittu', 'vitun', 'paska', 'huora', 'kusipää', 'mulkku', 'kyrpä',
+  // Croatian
+  'jebem', 'jebote', 'pička', 'kurac', 'kurva', 'govno', 'pizda', 'sranje', 'jebi',
   // Greek (accents are stripped before matching)
   'μαλακα', 'μαλακας', 'μαλακες', 'γαμω', 'γαμησου', 'πουτανα', 'πουστη', 'πουστης', 'αρχιδι',
   'αρχιδια', 'μουνι', 'καριολη', 'καργιολη', 'σκατα',
@@ -47,7 +55,7 @@ const STEMS = [
   // English
   'fuck', 'motherf', 'shit', 'nigger', 'nigga', 'faggot', 'cocksuck', 'whore',
   // Other Latin-script languages
-  'enculé', 'encule', 'filhodaputa', 'arschloch', 'hurensohn', 'vaffancul', 'hijodeputa', 'hijueputa', 'klootzak',
+  'enculé', 'encule', 'filhodaputa', 'arschloch', 'vittu', 'jebote', 'kuksug', 'hurensohn', 'vaffancul', 'hijodeputa', 'hijueputa', 'klootzak',
   // Japanese
   'くそったれ', 'クソッタレ', 'ちんこ', 'チンコ', 'まんこ', 'マンコ', 'ちんぽ', 'チンポ', '死ね',
   'くたばれ', 'ファック', 'きちがい', 'キチガイ', 'ばか野郎', 'バカ野郎', '売春婦',

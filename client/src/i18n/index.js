@@ -18,12 +18,16 @@ import it from './it.json';
 import es from './es.json';
 import pt from './pt.json';
 import nl from './nl.json';
+import da from './da.json';
+import sv from './sv.json';
+import fi from './fi.json';
+import hr from './hr.json';
 import el from './el.json';
 import ja from './ja.json';
 import zh from './zh.json';
 
-export const SUPPORTED = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'el', 'ja', 'zh'];
-const DICTS = { en, fr, de, it, es, pt, nl, el, ja, zh };
+export const SUPPORTED = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'da', 'sv', 'fi', 'hr', 'el', 'ja', 'zh'];
+const DICTS = { en, fr, de, it, es, pt, nl, da, sv, fi, hr, el, ja, zh };
 const STORAGE_KEY = 'rrs.lang';
 
 function normalise(code) {

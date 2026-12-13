@@ -35,7 +35,7 @@ export function stmt(env, sql, ...params) {
 
 export const isUniqueError = (err) => /UNIQUE|constraint/i.test(String(err?.message ?? err));
 
-export const LANGUAGES = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'el', 'ja', 'zh'];
+export const LANGUAGES = ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'da', 'sv', 'fi', 'hr', 'el', 'ja', 'zh'];
 
 export const RESERVED_CLUBS = new Set(
   (

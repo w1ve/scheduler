@@ -1,4 +1,4 @@
-/** Station statuses (docs/DESIGN.md section 7) with labels in the ten UI languages. */
+/** Station statuses (docs/DESIGN.md section 7) with labels in every UI language. */
 
 export const STATUS_KEYS = ['available', 'radio_down', 'power_off', 'off_notice'];
 
@@ -11,6 +11,10 @@ export const STATUS_LABELS = {
     es: 'Disponible, compruebe la conexión a internet',
     pt: 'Disponível, verifique a internet',
     nl: 'Beschikbaar, controleer de internetverbinding',
+    da: 'Ledig, tjek internet',
+    sv: 'Tillgänglig, kontrollera internet',
+    fi: 'Käytettävissä, tarkista internet',
+    hr: 'Dostupna, provjerite internet',
     el: 'Διαθέσιμο, ελέγξτε το διαδίκτυο',
     ja: '利用可能(インターネット接続をご確認ください)',
     zh: '可用，请检查网络连接',
@@ -23,6 +27,10 @@ export const STATUS_LABELS = {
     es: 'Radio averiada',
     pt: 'Rádio com defeito',
     nl: 'Radio buiten werking',
+    da: 'Radio nede',
+    sv: 'Radion nere',
+    fi: 'Radio ei toimi',
+    hr: 'Radio ne radi',
     el: 'Ο πομποδέκτης είναι εκτός λειτουργίας',
     ja: '無線機停止中',
     zh: '电台故障',
@@ -35,6 +43,10 @@ export const STATUS_LABELS = {
     es: 'Sin alimentación',
     pt: 'Desligada',
     nl: 'Stroom uit',
+    da: 'Slukket',
+    sv: 'Strömmen av',
+    fi: 'Virta pois',
+    hr: 'Napajanje isključeno',
     el: 'Χωρίς ρεύμα',
     ja: '電源オフ',
     zh: '电源已关闭',
@@ -47,6 +59,10 @@ export const STATUS_LABELS = {
     es: 'Apagado hasta nuevo aviso',
     pt: 'Fora do ar até novo aviso',
     nl: 'Uit tot nader order',
+    da: 'Lukket indtil videre',
+    sv: 'Avstängd tills vidare',
+    fi: 'Pois käytöstä toistaiseksi',
+    hr: 'Izvan pogona do daljnjega',
     el: 'Εκτός λειτουργίας μέχρι νεωτέρας',
     ja: '追ってお知らせするまで停止',
     zh: '停用，直至另行通知',
