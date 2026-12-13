@@ -1,5 +1,6 @@
 import ClubSettings from './ClubSettings.jsx';
 import RadiosAdmin from './RadiosAdmin.jsx';
+import CallsignsAdmin from './CallsignsAdmin.jsx';
 import StationInfoAdmin from './StationInfoAdmin.jsx';
 import PeopleAdmin from './PeopleAdmin.jsx';
 import DesktopAdmin from './DesktopAdmin.jsx';
@@ -18,6 +19,7 @@ export default function AdminPanel({ api, user, club, notify, fail, onRadiosChan
       <h2 className="section-title">{t('admin.title')}</h2>
       <ClubSettings api={api} club={club} notify={notify} fail={fail} onClubChanged={onClubChanged} />
       <RadiosAdmin api={api} notify={notify} fail={fail} onRadiosChanged={onRadiosChanged} />
+      <CallsignsAdmin api={api} notify={notify} fail={fail} onRadiosChanged={onRadiosChanged} />
       <StationInfoAdmin api={api} club={club} notify={notify} fail={fail} onClubChanged={onClubChanged} />
       <PeopleAdmin api={api} user={user} notify={notify} fail={fail} />
       <DesktopAdmin club={club} />

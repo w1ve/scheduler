@@ -317,7 +317,8 @@ export default function ClubApp({ callsign, mode, token }) {
           <RadioPicker radios={radios} radioId={radioId} onChange={setRadioId} loading={radiosLoading} />
         )}
 
-        {isSchedule && radio && (
+        {/* Station status applies to stations, not to club callsigns. */}
+        {isSchedule && radio && radio.kind !== 'callsign' && (
           <RadioStatus
             api={api}
             radio={radio}

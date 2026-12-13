@@ -507,7 +507,7 @@ describe('radios', () => {
     const r = await club.sa.post(club.api('/radios'), { name: 'IC-7610', description: 'Hilltop, 100 W' });
     assert.equal(r.status, 201);
     assert.deepEqual(Object.keys(r.body.radio).sort(), [
-      'active', 'config', 'description', 'id', 'latitude', 'location', 'longitude', 'name', 'sortOrder', 'status', 'statusUpdatedAt', 'statusUpdatedBy',
+      'active', 'config', 'description', 'id', 'kind', 'latitude', 'location', 'longitude', 'name', 'sortOrder', 'status', 'statusUpdatedAt', 'statusUpdatedBy',
     ]);
     assert.equal(r.body.radio.status, null);
     assert.equal(r.body.radio.active, true);
@@ -1033,5 +1033,93 @@ describe('site owner console', () => {
     // Sign out ends the session.
     assert.equal((await owner.post('/api/owner/logout')).status, 200);
     assert.equal((await owner.get('/api/owner/clubs')).status, 401);
+  });
+});
+
+describe('club callsigns', () => {
+  let club;
+  let station;
+  let call;
+  let opA;
+  let opB;
+  const hourStart = (offsetHours) => {
+    const t = Math.floor(Date.now() / 1000) + offsetHours * 3600;
+    return t - (t % 3600);
+  };
+
+  before(async () => {
+    club = await makeClub('CALLS1');
+    station = (await club.sa.post(club.api('/radios'), { name: 'IC-7610' })).body.radio;
+    opA = await addPerson(club, club.sa, { callsign: 'CA1A', role: 'user' });
+    opB = await addPerson(club, club.sa, { callsign: 'CA1B', role: 'user' });
+  });
+
+  it('adds a club callsign (upper-cased), validates it and refuses duplicates', async () => {
+    const r = await club.sa.post(club.api('/radios'), { kind: 'callsign', name: 'w1aw', description: 'Club call' });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    call = r.body.radio;
+    assert.equal(call.name, 'W1AW');
+    assert.equal(call.kind, 'callsign');
+    assert.equal(station.kind, 'station');
+
+    for (const bad of ['HELLO', '12', 'W1AW/QRP/X', '']) {
+      const x = await club.sa.post(club.api('/radios'), { kind: 'callsign', name: bad });
+      assert.equal(x.status, 400, bad);
+      assert.equal(x.body.field, 'callsign');
+    }
+    assert.equal((await club.sa.post(club.api('/radios'), { kind: 'callsign', name: 'W1AW' })).status, 409);
+    assert.equal((await club.sa.post(club.api('/radios'), { kind: 'antenna', name: 'X' })).status, 400);
+    assert.ok((await club.sa.post(club.api('/radios'), { kind: 'callsign', name: 'VE1/W1AW' })).status === 201);
+    // Operators cannot add callsigns.
+    assert.equal((await opA.c.post(club.api('/radios'), { kind: 'callsign', name: 'K1ABC' })).status, 403);
+  });
+
+  it('lists stations first, then club callsigns, for everyone signed in', async () => {
+    const list = (await opA.c.get(club.api('/radios'))).body.radios;
+    const kinds = list.map((r) => r.kind);
+    assert.deepEqual(kinds, [...kinds].sort().reverse(), 'stations before callsigns');
+    assert.ok(list.some((r) => r.name === 'W1AW' && r.kind === 'callsign'));
+  });
+
+  it('has no station status, configuration or location', async () => {
+    assert.equal((await club.sa.put(club.api(`/radios/${call.id}/status`), { status: 'available' })).status, 400);
+    assert.equal((await club.sa.patch(club.api(`/radios/${call.id}`), { config: 'x' })).status, 400);
+    assert.equal((await club.sa.patch(club.api(`/radios/${call.id}`), { location: 'FN43' })).status, 400);
+    // Name and description can be edited; the name is re-validated and upper-cased.
+    const ok = await club.sa.patch(club.api(`/radios/${call.id}`), { name: 'w1aw', description: 'Club call, contests' });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.radio.name, 'W1AW');
+    assert.equal(ok.body.radio.description, 'Club call, contests');
+    assert.equal((await club.sa.patch(club.api(`/radios/${call.id}`), { name: 'NOT A CALL' })).status, 400);
+  });
+
+  it('is booked exactly like a station: one operator at a time, independent of the radios', async () => {
+    const start = hourStart(30);
+    const a = await opA.c.post(club.api('/reservations'), { radioId: call.id, startUtc: start, hours: 4, description: 'CQ WW CW' });
+    assert.equal(a.status, 201, JSON.stringify(a.body));
+    assert.equal(a.body.reservations.length, 4);
+
+    // Someone else cannot hold the callsign for any of those hours.
+    const b = await opB.c.post(club.api('/reservations'), { radioId: call.id, startUtc: start + 2 * 3600, hours: 3 });
+    assert.equal(b.status, 409);
+    assert.equal(b.body.error, 'hours_taken');
+    assert.deepEqual(b.body.conflicts.map((x) => x.startUtc), [start + 2 * 3600, start + 3 * 3600]);
+
+    // The station's schedule is separate.
+    const s = await opB.c.post(club.api('/reservations'), { radioId: station.id, startUtc: start, hours: 2 });
+    assert.equal(s.status, 201);
+
+    const listed = await opB.c.get(club.api(`/reservations?start=${start}&end=${start + 86400}&radioId=${call.id}`));
+    assert.equal(listed.body.reservations.length, 4);
+    assert.ok(listed.body.reservations.every((r) => r.callsign === 'CA1A' && r.description === 'CQ WW CW'));
+  });
+
+  it('is not served on the desktop feed, and deleting one with bookings needs force', async () => {
+    assert.equal((await anon.get(`/${club.call}/api/public/schedule?radio=W1AW`)).status, 404);
+    assert.equal((await anon.get(`/${club.call}/api/public/schedule?radio=IC-7610`)).status, 200);
+    const del = await club.sa.del(club.api(`/radios/${call.id}`));
+    assert.equal(del.status, 409);
+    assert.equal(del.body.error, 'radio_has_reservations');
+    assert.equal((await club.sa.del(club.api(`/radios/${call.id}?force=1`))).status, 200);
   });
 });

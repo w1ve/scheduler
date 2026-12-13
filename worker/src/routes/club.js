@@ -54,6 +54,7 @@ function shapeRadio(r) {
     description: r.description,
     active: !!r.active,
     sortOrder: r.sort_order,
+    kind: r.kind ?? 'station',
     status: r.status ?? null,
     statusUpdatedAt: r.status_updated_at ?? null,
     statusUpdatedBy: r.status_updated_by ?? null,
@@ -111,7 +112,7 @@ clubApp.get('/public/schedule', async (c) => {
   const name = String(c.req.query('radio') ?? '').trim();
   if (!name || name.length > 60) fail(400, 'invalid_field', 'Provide a radio name.', { field: 'radio' });
   const findRadio = () =>
-    first(c.env, 'SELECT * FROM radios WHERE club_id = ? AND active = 1 AND name = ? COLLATE NOCASE', club.id, name);
+    first(c.env, "SELECT * FROM radios WHERE club_id = ? AND active = 1 AND kind = 'station' AND name = ? COLLATE NOCASE", club.id, name);
   let radio = await findRadio();
   if (!radio) fail(404, 'radio_not_found', 'No active radio has that name.');
 
@@ -491,7 +492,7 @@ clubApp.get('/radios', auth, async (c) => {
   if (wantAll && !isAdmin(c.get('user'))) fail(403, 'forbidden', 'Administrator access required.');
   const rows = await all(
     c.env,
-    `SELECT * FROM radios WHERE club_id = ? ${wantAll ? '' : 'AND active = 1'} ORDER BY sort_order, name`,
+    `SELECT * FROM radios WHERE club_id = ? ${wantAll ? '' : 'AND active = 1'} ORDER BY kind DESC, sort_order, name`,
     club.id
   );
   return c.json({ radios: rows.map(shapeRadio) });
@@ -507,11 +508,26 @@ function radioText(value, field, max) {
 const radioNameTaken = (env, clubId, name, exceptId = 0) =>
   first(env, 'SELECT 1 AS x FROM radios WHERE club_id = ? AND lower(name) = lower(?) AND id <> ?', clubId, name, exceptId);
 
+/** A club callsign: letters, digits and '/', stored upper case. */
+const CLUB_CALL_RE = /^(?=[A-Z0-9/]*[A-Z])(?:[A-Z0-9]{1,4}[0-9][A-Z0-9]{0,6}(?:\/[A-Z0-9]{1,4})?|[A-Z0-9]{1,4}\/[A-Z0-9]{1,4}[0-9][A-Z0-9]{0,6})$/;
+
+function resourceName(kind, value) {
+  if (kind === 'callsign') {
+    const call = clean(value).toUpperCase();
+    if (!CLUB_CALL_RE.test(call)) invalid('callsign', 'Enter a valid callsign, such as W1AW or VE1/W1AW.');
+    return call;
+  }
+  const name = radioText(value, 'name', 40);
+  if (!name) invalid('name', 'A radio name is required.');
+  return name;
+}
+
 clubApp.post('/radios', auth, admin, async (c) => {
   const club = c.get('club');
   const b = await readBody(c);
-  const name = radioText(b.name, 'name', 40);
-  if (!name) invalid('name', 'A radio name is required.');
+  const kind = b.kind === undefined ? 'station' : b.kind;
+  if (kind !== 'station' && kind !== 'callsign') invalid('kind', 'Kind must be station or callsign.');
+  const name = resourceName(kind, b.name);
   const description = radioText(b.description ?? '', 'description', 200);
   if (await radioNameTaken(c.env, club.id, name)) fail(409, 'radio_exists', 'A radio with that name already exists.');
   const max = await first(c.env, 'SELECT COALESCE(MAX(sort_order), 0) AS m FROM radios WHERE club_id = ?', club.id);
@@ -519,8 +535,8 @@ clubApp.post('/radios', auth, admin, async (c) => {
   try {
     const r = await run(
       c.env,
-      'INSERT INTO radios (club_id, name, description, sort_order, created_at) VALUES (?, ?, ?, ?, ?)',
-      club.id, name, description, max.m + 1, now()
+      'INSERT INTO radios (club_id, name, description, sort_order, created_at, kind) VALUES (?, ?, ?, ?, ?, ?)',
+      club.id, name, description, max.m + 1, now(), kind
     );
     id = r.meta.last_row_id;
   } catch (err) {
@@ -543,9 +559,12 @@ clubApp.patch('/radios/:id', auth, admin, async (c) => {
   const b = await readBody(c);
   const sets = [];
   const vals = [];
+  const isCall = radio.kind === 'callsign';
+  if (isCall && (b.config !== undefined || b.location !== undefined)) {
+    invalid(b.config !== undefined ? 'config' : 'location', 'Club callsigns have no station configuration or location.');
+  }
   if (b.name !== undefined) {
-    const name = radioText(b.name, 'name', 40);
-    if (!name) invalid('name', 'A radio name is required.');
+    const name = resourceName(radio.kind, b.name);
     if (await radioNameTaken(c.env, club.id, name, radio.id)) fail(409, 'radio_exists', 'A radio with that name already exists.');
     sets.push('name = ?'); vals.push(name);
   }
@@ -580,6 +599,7 @@ clubApp.put('/radios/:id/status', auth, admin, async (c) => {
   const club = c.get('club');
   const radio = await loadRadio(c);
   const b = await readBody(c);
+  if (radio.kind === 'callsign') fail(400, 'invalid_status', 'Club callsigns have no station status.');
   if (!isStatus(b.status)) fail(400, 'invalid_status', 'Unknown status.');
   await run(
     c.env,

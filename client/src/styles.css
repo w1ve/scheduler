@@ -2173,3 +2173,19 @@ a.btn-primary:hover {
 .site-footer-donate {
   font-weight: 700;
 }
+
+/* Club callsigns: badge next to the schedule picker, inline edit inputs. */
+.pill-callsign {
+  background-color: var(--rr-dark);
+  color: var(--rr-primary);
+}
+
+.inline-input {
+  width: 100%;
+  min-width: 8rem;
+  font-family: var(--rr-font-body);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--rr-border);
+  border-radius: 4px;
+}

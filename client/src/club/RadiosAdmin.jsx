@@ -15,7 +15,8 @@ export default function RadiosAdmin({ api, notify, fail, onRadiosChanged }) {
     setLoading(true);
     try {
       const res = await api.listRadios(true);
-      setRadios(res.radios);
+      // Club callsigns have their own section (CallsignsAdmin).
+      setRadios(res.radios.filter((r) => r.kind !== 'callsign'));
     } catch (err) {
       fail(err);
     } finally {
@@ -33,7 +34,7 @@ export default function RadiosAdmin({ api, notify, fail, onRadiosChanged }) {
   async function handleAdd(event) {
     event.preventDefault();
     try {
-      const { radio } = await api.createRadio({ name: name.trim(), description: description.trim() });
+      const { radio } = await api.createRadio({ kind: 'station', name: name.trim(), description: description.trim() });
       setRadios((prev) => [...prev, radio]);
       setName('');
       setDescription('');
