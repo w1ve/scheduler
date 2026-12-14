@@ -1,0 +1,77 @@
+# Build the Windows desktop display and publish it as a GitHub release.
+#
+# To enable, move this file to .github/workflows/release.yml (pushing it needs a
+# GitHub token with the 'workflow' scope).
+#
+# Push a version tag to release:   git tag v1.0.1 && git push origin v1.0.1
+#
+# The website's download button points at
+#   https://github.com/w1ve/scheduler/releases/latest/download/RemoteRadioScheduler.exe
+# which GitHub always redirects to the newest release, so the site never needs
+# updating when a new version is published.
+
+name: Release desktop display
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)build, e.g. v1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop
+
+      - name: Test
+        run: cargo test
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash target/release/RemoteRadioScheduler.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  RemoteRadioScheduler.exe" | Out-File -Encoding ascii target/release/RemoteRadioScheduler.exe.sha256
+          Get-Content target/release/RemoteRadioScheduler.exe.sha256
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Remote Radio Scheduler ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          make_latest: true
+          body: |
+            **Desktop display for Windows 10 and 11.** A single program with no installer: it draws a club radio's schedule, station status, station configuration, UTC and local clock, and sunrise and sunset on the desktop background, and updates within about a second of any change.
+
+            1. Download `RemoteRadioScheduler.exe` below and put it somewhere permanent, for example `%LOCALAPPDATA%\RemoteRadioScheduler\`.
+            2. Run it and enter your club callsign and the radio location name.
+            3. It starts by itself at every Windows sign-in from then on.
+
+            The program is not code-signed, so Windows may show "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**.
+
+            The web scheduler itself runs at https://scheduler.remote.radio and is updated separately.
+          files: |
+            desktop/target/release/RemoteRadioScheduler.exe
+            desktop/target/release/RemoteRadioScheduler.exe.sha256
