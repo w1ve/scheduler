@@ -52,7 +52,7 @@ New admins and operators receive an email with a temporary password.
 
 `RemoteRadioScheduler.exe` is a single Windows program, with no installer, that shows the radio's schedule, status, station configuration and a UTC/local clock with sunrise and sunset on the desktop background.
 
-1. Download `RemoteRadioScheduler.exe` from the GitHub releases page and put it somewhere permanent on the radio computer.
+1. Download `RemoteRadioScheduler.exe` from https://scheduler.remote.radio/download/RemoteRadioScheduler.exe (also linked from Administration > Desktop display) and put it somewhere permanent on the radio computer.
 2. Run it. A console window asks for your club callsign and the radio location name. Both are checked against the scheduler and saved to `%APPDATA%\RemoteRadioScheduler\config.txt`.
 3. The panel appears in the top-right corner. The program registers itself to start at every sign-in, with no administrator rights.
 

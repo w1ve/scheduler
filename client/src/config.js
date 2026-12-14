@@ -2,7 +2,8 @@
 export const SITE_NAME = 'scheduler.remote.radio';
 export const SITE_URL = 'https://scheduler.remote.radio';
 export const GITHUB_URL = 'https://github.com/w1ve/scheduler';
-export const DESKTOP_DOWNLOAD_URL = `${GITHUB_URL}/releases`;
+// Served from the site itself (client/public/download/). Rebuild with cargo in desktop/ and copy it here.
+export const DESKTOP_DOWNLOAD_URL = '/download/RemoteRadioScheduler.exe';
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
 // Languages: code and native name (shown as-is in every UI language).
